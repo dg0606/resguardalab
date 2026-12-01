@@ -1,0 +1,17 @@
+# ResguardaLab - Equipo 6 - servicio del panel web
+# Se copia en /etc/systemd/system/panel.service
+# Requiere que resguardalab.service esté instalado (es el que controla pines y puerta).
+[Unit]
+Description=ResguardaLab panel web
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=equipo6_n5
+WorkingDirectory=/home/equipo6_n5
+ExecStart=/usr/bin/python3 -u /home/equipo6_n5/panel.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

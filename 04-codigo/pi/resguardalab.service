@@ -1,0 +1,15 @@
+# ResguardaLab - Equipo 6 - servicio para que el programa arranque solo al encender
+# Se copia en /etc/systemd/system/resguardalab.service
+[Unit]
+Description=ResguardaLab
+After=multi-user.target
+
+[Service]
+User=equipo6_n5
+WorkingDirectory=/home/equipo6_n5
+ExecStart=/home/equipo6_n5/rfid/bin/python -u /home/equipo6_n5/resguardalab.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
